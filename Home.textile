@@ -8,5 +8,83 @@ además también  será necesario  implementar  una arquitectura de cliente- ser
 
 ### **Planificación y administración del proyecto**
 
+* **Lista de features e historias de usuario identificados de la especificación,Descomposición de cada user story en tareas**
+
+**Primera Iteración:**
+
+*Sobrecarga de operadores (&,*,=)**.
+# Como   desarrollador quiero   que  se sobrecargue  el operador * de tal forma que  realice la función  que hace  actualmente el operador &
+# Como desarrollador  necesito que  se sobrecargue el operador = para  que este  en lugar de  asignar  un tipo de dato  haga una comparación  del nuevo tipo de dato  que se pretende desarrollar.
+# Como desarrollador  quiero  que  al utilizar el operador &, este realice las funciones  que  hace el operador*.
+
+*Creación de Templates.
+# como usuario del   nuevo tipo de dato Pointer yo quiero  que  este  se pueda crear  de una forma genérica.
+# como Desarrollador, busco   que se puedan adaptar las estructuras de almacenamiento de  datos  en  cualquier.
+
+*Búsqueda e implementación de algoritmos de ordenamiento
+# Como  usuario  quiero que se  desarrolle el algoritmo de ordenamiento Quick Sort.
+# Como  usuario  quiero que se desarrolle el algoritmo de ordenamiento  bubble Sort
+# Como  usuario  quiero que se desarrolle el algoritmo de ordenamiento insertionSort.
+# Como  desarrollador  quiero que el algoritmo de ordenamiento Quick Sort  tome datos de una lista enlazada de tipo Template y me ordene  el contenido  de los MPointers que estén almacenados.
+# Como  desarrollador  quiero que el algoritmo de ordenamiento Bubble Sort tome datos de una lista enlazada de tipo Template y me ordene  el contenido  de los MPointers que estén almacenados.
+#Como  desarrollador  quiero que el algoritmo de ordenamiento  InsertionSort tome datos de una lista enlazada de tipo Template y me ordene  el contenido  de los MPointers que estén almacenados.
+
+
+
+
+*Singleton sobre una lista.
+# Como usuario necesito que  se cree una lista que  implemente el Patrón de diseño Singleton.
+
+# Creación de LinkedList que almacena direcciones de memoria.
+# Como usuario del tipo de dato MPointer  quiero  que se cree una linkedList que sea capaz de almacenar direcciones de memoria.
+
+
+*Crear instancia -> myptr.
+# como usuario de la  clase  MPointer  quiero  que  esta pueda ser instanciada de la  forma.
+MPointerGarbagecollector.
+# como  usuario del nuevo tipo de dato MPointer deseo que  se pueda crear una estructura de datos que sea capaz de eliminar de memoria  los data Pointer  que  se hayan creado.
+
+***Segunda Iteración:**
+
+*Elaboración de un servidor(Sockets)
+# como  usuario del  nuevo  tipo de dato MPointer quiero que  el  se cree una estructura  cliente servidor  que  sea capaz  de recibir data en formato JSON.
+# Como usuario   deseo que  el servidor  reciba solicitudes de   de memoria,
+# Como  usuario deseo que   los datos Varios clientes que interactúen con el server.
+# Como  desarrollador  Quiero que   las  direciones de memoria  que se asignen  en el servidor cuando recibe una solicitud de creación de memoria, utilice  el mapa de memoria para encontrar un espacio en el heap.
+# Como desarrollador   deseo que   el servidor  una vez  se encuentre el espacio de memoria en el heap cree una nueva entrada en el mapa de memoria.
+
+
+*Simular el Heap en el servidor con un LinkedList
+
+*Peticiones de solicitud de memoria y confirmación del espacio en el heap.
+*Actualizar Heap(LinkedList)  
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+**Asignación de tareas a cada miembro del equipo.**
+
+* Sobrecarga de operadores (&,*,=) - > Jonathan
+* Creación de Templates -> Jonathan.
+* Búsqueda e implementación de algoritmos de ordenamiento - > Todos.
+* Singleton sobre una lista -> Jonathan.
+* Creación de LinkedList que almacena direcciones de memoria -> Roy.
+* Crear instancia -> myptr -> Jonathan.
+* MPointerGarbagecollector -> Jonathan
+* Elaboración de un servidor(Sockets) -> Roy.
+* Simular el Heap en el servidor con un LinkedList -> Roy.
+
+**Distribución de historías por critidad**
+!https://drive.google.com/open?id=1qduY3WnLqE0TvMzsqehYegO1zsDPtyQ6(Orden de criticidad)!
+
 
 

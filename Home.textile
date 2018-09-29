@@ -84,7 +84,7 @@ MPointerGarbagecollector.
 * Simular el Heap en el servidor con un LinkedList -> Roy.
 
 **Distribución de historías por critidad**
-!https://drive.google.com/open?id=1qduY3WnLqE0TvMzsqehYegO1zsDPtyQ6(Orden de criticidad)!
+¡https://drive.google.com/drive/folders/1j7SdrXh5Sw4s-YEowOdMUb_swQod8b9p!
 
 
 

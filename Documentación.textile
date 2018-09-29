@@ -162,7 +162,7 @@ Para la sobrecarga del operador  de asignación  se tenían dos casos, es por es
 **bool MPointerGC::isActive()** : su finalidad es revisar si ya fue inicializado el singleton.
 **void MPointerGC::getInstance()** :en este método se da por inicializada la clase  
 **addPointer(int* puntero)** : método  que va a agregar la  dirección de memoria  del puntero  que se añade, además  se encarga de insertar ese nuevo puntero en la ListaMPointerGC.
-**generarID()** : método que se encarga de generar el identificador del  nuevo  nodo que se agrega a la lista 
+**generarID** : método que se encarga de generar el identificador del  nuevo  nodo que se agrega a la lista 
 
 **eliminarReferencia(String)** :al eliminarse un puntero este método  tiene la responsabilidad de eliminar la cantidad de referencias que este posea, si esta llega a cero elimina el dato de la lista .
 

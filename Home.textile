@@ -61,6 +61,10 @@ MPointerGarbagecollector.
 
 
 
+**Distribución de historías por critidad**
+Consulta la carperta de **images**.
+
+
 
 
 
@@ -83,8 +87,103 @@ MPointerGarbagecollector.
 * Elaboración de un servidor(Sockets) -> Roy.
 * Simular el Heap en el servidor con un LinkedList -> Roy.
 
-**Distribución de historías por critidad**
-¡https://drive.google.com/drive/folders/1j7SdrXh5Sw4s-YEowOdMUb_swQod8b9p!
+**Diagrama De Clases y Componentes**
+Consulta la carpeta de **Images**
+
+
+**Descripción de las estructuras de datos desarrolladas y algoritmos**
+
+Para la elaboración del proyecto se  hizo uso de estructuras de datos que se encargaron de manejar dinámicamente los datos a tratar en el proyecto, por ejemplo Listas Enlazadas y  Listas Doblemente Enlazadas. 
+En relación a los algoritmos desarrollados acudiremos a una breve explicación de las clases implementadas para nuestro proyecto.
+Clases de las Estructuras de Datos:
+Node(): Esta es la clase base o más importante de nuestras estructuras, ya que es la que almacena los distintos datos que se presentan en la implementación de nuestro proyecto, cuenta con algunos métodos principales como setNext(): que se encarga de establecer el puntero al siguiente nodo, getValue(): que retornará el valor almacenado en dicho nodo.
+LinkedList(): Esta clase es el manejador de los nodos base que almacena datos, se encarga de enlazarlos con otros nodos, eliminarlos, hacer búsquedas, agregar nodos, imprimir valores y más usando los siguientes métodos: insert(int value): método que recibe un dato a almacenar, se crea un Node(), donde le pasamos el dato value por medio del constructor y utilizamos los métodos de enlazar nodos, como el setNext(): y auementa el “size” de la lista conforme agregamos nodos, move(int pos): este se encarga de desplazarse a través de la lista mediante el uso de una posición dada por el usuario o por otro método y buscará mover un current que es un puntero a un nodo en específico usando el método Next() que mueve el current por toda la lista.
+Block(): Esta clase se encarga de guardar una lista con datos que recibirá del cliente, este bloque almacena un linkedlist y cada vez que se cree un bloque, ya viene con una lista por default que es donde se almacenará los datos y el offset, también este bloque al crearse se le dará un ID y  el cual servirá para poder localizarlo a la hora de ingresar un dato en el arreglo y su estructura de manejo es similar a la clase Node().
+Heap(): Esta clase es la encargada de manejar los bloques de memoria, ya que la logica detras del heap en nuestro caso, es una lista de listas, para poder hacer un uso controlado de la información, usa métodos un manejo como: InsertBlock() que inserta o crea un nuevo bloque de memoria en el heap con su respectiva linkedlist, InsertValue() que recibe el ID y el valor de parte del cliente y este usa el ID para buscar en un bloque en específico para poder ingresar ese dato en el arreglo del bloque de memoria. 
+Server:
+Implementación de un servidor con conexión por sockets, dicho server almenara una linkedlist que simulara el heap y recibirá y almacenará datos mediante peticiones por parte del cliente.
+Explicación del algoritmo implementado, así como variables y métodos usados.
+ void error(const char *msg): Este método es usado cuando el llamado al sistema falla, mostrando un mensaje acerca del error de llamado y detiene el programa.
+(int sockfd, newsockfd, portno, pid;)  sockfd y newsockfd son variables que almacenan los valores retornados por el sistema de llamado de socket y portno almacena el número de puerto para los sockets.
+listen(sockfd,5); El método Listen() se encarga de permitir a los procesos escuchar en los sockets por conexiones.
+accept(sockfd, (struct sockaddr *) &cli_addr, &clilen); El método Acept() recibe como argumentos el socket, es un puntero de referencia a la dirección del cliente en el otro extremo de la conexión y el tercer argumento es el tamaño de la estructura.
+read(sock,buffer,255); Se encarga de leer el número total de caracteres en el socket y retorna la cantidad de caracteres leídos
+write(sock,"I got your message",18); Una vez establecidas las conexiones se procede a hacer escritura en el socket como respuesta a lo recibido y será leído por el cliente.
+
+
+
+Cliente:
+la implementación del cliente es similar al del server, compartiendo algunas variables y estructuras internas, como un buffer[] donde irá el mensaje o datos a enviar al server.
+server = gethostbyname(argv[1]); la variable argv[1] contiene el nombre del host en la internet, para que despues el metodo gethostbyname(char* name) tome un nombre como argumento y retorna un puntero con la información de ese host.
+if (connect(sockfd,(struct sockaddr *) &serv_addr,sizeof(serv_addr)) < 0) El método connect() es llamado por el cliente para establecer conexión con el servidor, toma 3 argumentos, el primero es el socket, el segundo la dirección del host con quien me conectaré y tercero el tamaño de la dirección de ese host.
+error("ERROR connecting"); La función connect() retorna 0 si es exitoso y -1 si falla, si falla retorna un mensaje de error.
+
+
+
+
+
+
+
+
+//////////////////LIsta GC
+ListaMPointerGC
+Es una estructura de  datos tipo template que  va funcionar  de estructuRa de almacenamiento para el Garbage Collector, el tipo de dato será template, significa que  se puede  almacenar  en sus nodos * cualquier  tipo de dato.
+
+nodo():  clase  de inicialización  donde  se  va a proceder  a  crear un nodo  de forma genérica, esta clase  posee como  atributos:
+int *data,int cantidadRef; string ID,nodo<T> *siguiente;
+  Siguiente  es un nodo  que se  crea para  que  el nodo que se está creando tenga como referencia  que tiene que apuntar a  otro nodo que se le vaya a asignar a la lista.
+ ListaMPointerGC:  se crea una clase que  consiste el proceso de manufactura de todos  los  métodos  necesarios para  que la clase MPointerGC  pueda usarla  para almacenar  data. En esta clase se  van a crear  varios métodos  que más adelante se van a explicar  los  cuales  en sus algoritmos   respectivos    facilitan el acceso de  los datos que se almacenan en la  ListaMPointerGC.
+nodo<T> ObtenerNodo(int pos): método  que busca en la lista segun  la posicion  que se le asignó  en parametros  y si la encuentra la imprime.
+void insertarNodo(int *dato, string ID): este método se encarga de  insertar un nuevo  nodo a la lista, la forma en la que lo hace  es:  comprobar que el nodo siguiente apunte a null, si eso correcto, mediante el uso de punteros y la instancia del nodo  se accede a los datos de fondo y estos se insertan. en los respectivos  lugares.
+
+int* ObtenerDato(int pos): a diferencia del  método  obtener nodo, en este se aplica la misma algortimia, solo que  lo que retorna es el dato que se almacena en el nodo.
+CantidadDeReferencias(string): mediante el acceso de punteros  a los  nodos  este pregunta si el ID  que quiero se encuentra contenido en la lista, sino está retornará  un valor de 0.
+Otros método importantes de la clase ListaMPointerGC  son AumentoRef y disminuyoRef  donde  respectivamente aumenta la cantidad de referencias del nodo con el ID solicitado y disminuyen la cantidad de referencias  del  nodo   por el ID.
+
+Basado en lo requerimientos iniciales del proyecto se desarrolla  un nuevo tipo de dato  que se va a ver reflejado  en las siguientes clases : MPointer, MPointerGC, ListaMPointerGC estas clases  en  una relación pueden modelar una posible solución  Basándose en los Estándares de los requerimientos  especificados en el enunciado del proyecto.
+Clase MPointer:
+
+MPointer<T>::MPointer(): constructor  que se encarga de inicializar data con la memoria  con el tamaño del tipo de dato con el que se va a trabajar  el tipo de dato MPointer.
+MPointer<T>::~MPointer(): destructor que  al llamarse se comunica con la clase MPointerGC  y se hace una instancia del método eliminarReferencia(ID) y  así destruye la referencia del MPointer.
+&() o addressOf():  aplicando sobrecarga de operadores  del  Operador &,se sobrecarga  para que realice la función del * en este  caso  se  retorna la dirección  de valor guardado en data.
+*(): la sobrecarga de este operador  hace  que mediante una comprobación en la clase MPointerGC, se compruebe que el data  que se está analizando  se encuentra activo  y  se  ser así se aplica el método en la clase MPointerGC que  los asigna a la lista y retornando el valor  solicitado.
+Para la sobrecarga del operador  de asignación  se tenían dos casos, es por eso  que se procedió a sobrecargar para satisfacer ambas condiciones.
+=(const MPointer<T> &n): debe verificar el tipo de los operandos. Si ambos son MPointer, copia el puntero y el ID de MPointer dentro del MPointerGC y retorna la dirección de memoria con las modificaciones  que se hicieron.
+=(const T &n):  en caso de no  ser  ambos  tipo MPointer se  hace un  index se verifica si el tipo es el mismo a lo interno de MPointer. De ser así se guarda el valor en el puntero interno
+
+
+
+
+Clase MPointerGC:
+ En la clase MPointerGC se van a mencionar los principales métodos  de la clase, los cuales cumplen funciones de gran importancia  para  la relación de MPointer.
+bool MPointerGC::isActive(): su finalidad es revisar si ya fue inicializado el singleton.
+void MPointerGC::getInstance():en este método se da por inicializada la clase  
+addPointer(int* puntero): método  que va a agregar la  dirección de memoria  del puntero  que se añade, además  se encarga de insertar ese nuevo puntero en la ListaMPointerGC.
+generarID(): método que se encarga de generar el identificador del  nuevo  nodo que se agrega a la lista 
+eliminarReferencia(String ):al eliminarse un puntero este método  tiene la responsabilidad de eliminar la cantidad de referencias que este posea, si esta llega a cero elimina el dato de la lista .
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

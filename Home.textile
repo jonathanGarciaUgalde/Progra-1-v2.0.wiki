@@ -1,0 +1,12 @@
+### **Descripción del  problema.**
+
+ El problema  planteado en este primer proyecto tiene  como eje  primario   como  desarrolladores de Software,  sepamos  cómo  interpretar, distribuir, analizar  y implementar un buen manejo de memoria  a la  hora que  se lleva a cabo  la programación de estructuras de  datos dinámicas   que necesite  un buffer de memoria para almacenar datos en ellas, el hecho de  saber  cómo va  a funcionar  un algoritmo desde  el paradigma de manejo de memoria puede  beneficiar en  eficacia, run time,  manejo de instrucciones, interpretación de memoria  en función de la estructura que   desarrolle. Se sabe   las  computadoras la arquitectura puede tener  mejor rendimiento a la hora de ejecutar determinado tipo de algoritmo, por eso es importante  que   hora que se programan estructuras de datos  que necesitan ser consultadas  n  cantidad de  veces tengan  una lógica óptima para que el consumo de recurso sea el adecuado  y no  se produzca un uso excesivo de  solicitudes de memoria   las cuales pueden  terminar en error.
+
+Es por eso que  el proyecto  busca  que  familiarizar el manejo  del lenguaje de programación C++,  en el cual  será de importancia involucrarse con la programación orientada  a objetos, manejo de punteros  y aplicación de algunos patrones de diseño, debido a que  el proyecto  se basa en la implementación de un  nuevo  tipo de  dato  en C++ denominado  Pointer. Se habla de un tipo de dato que se puede  inicializar   como:  (MPointer<T>) el cual  tendrá como principal responsabilidad  encapsular un puntero  que encapsula un puntero  a lo interno de este tipo de dato  se  deberán aplicar técnicas  para hacer sobrecargar de algunos operadores
+
+además también  será necesario  implementar  una arquitectura de cliente- servidor  donde  se deberán  cumplir ciertos requerimientos según la especificación.
+
+### **Planificación y administración del proyecto**
+
+
+
